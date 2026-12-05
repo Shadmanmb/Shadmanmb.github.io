@@ -37,3 +37,32 @@ p{margin:0 0 12px;color:#4f5866;font-size:13px}.intro{font-size:15px;line-height
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .profile-pending{font-size:12px;color:#7a8491;display:flex;align-items:center;gap:7px}
 .profile-pending small{font-size:9px;color:#9aa3af;border:1px solid #e3e7ed;border-radius:10px;padding:1px 6px}
+
+/* Clickable portrait: the sidebar crop opens the uncropped image in a new tab. */
+.portrait{display:block;position:relative;cursor:zoom-in}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.portrait:focus-visible{outline:2px solid #315f9c;outline-offset:4px}
+
+/* Final portrait framing: show more of the upper body while preserving
+   the original 947:2048 photo proportions (no square face crop). */
+.portrait{
+  display:block;
+  width:178px !important;
+  height:auto !important;
+  aspect-ratio:947 / 2048;
+  overflow:hidden;
+  cursor:zoom-in;
+}
+.portrait img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+}
+@media(max-width:850px){
+  .portrait{width:155px !important;height:auto !important;}
+}
+@media(max-width:620px){
+  .portrait{width:105px !important;height:auto !important;}
+}
