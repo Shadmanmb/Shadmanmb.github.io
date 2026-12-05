@@ -6,3 +6,4 @@ document.querySelectorAll('[data-link]').forEach((link) => {
     }
   });
 });
+
